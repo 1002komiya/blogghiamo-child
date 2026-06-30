@@ -7,82 +7,55 @@ add_action('wp_enqueue_scripts', function() {
 });
 
 add_filter( 'get_the_archive_title', function ( $title ) {
+  $post_type_titles = [
+    'novel'    => '小説',
+    'lyric'    => '詩歌',
+    'music'    => '音楽',
+    'japanese' => '日本語エッセイ',
+    'illust'   => 'お絵描き',
+    'making'   => '創作裏話',
+    'record'   => '鑑賞記録',
+  ];
 
-  if ( is_post_type_archive('novel') ) {
-    $title = '小説';
-  } elseif ( is_post_type_archive('lyric') ) {
-    $title = '詩歌';
-  } elseif ( is_post_type_archive('music') ) {
-    $title = '音楽';  
-  } elseif ( is_post_type_archive('japanese') ) {
-    $title = '日本語エッセイ';
-  } elseif ( is_post_type_archive('illust') ) {
-    $title = 'お絵描き';
-  } elseif ( is_post_type_archive('making') ) {
-    $title = '創作裏話';
-  } elseif ( is_post_type_archive('record') ) {
-    $title = '鑑賞記録';
-//　タクソノミーも実装するなら
-//  } elseif ( is_tax('novel_genre') ) {
-//    $title = single_term_title('', false) . ' の小説';
+  foreach ( $post_type_titles as $post_type => $post_title ) {
+    if ( is_post_type_archive( $post_type ) ) {
+      return $post_title;
+    }
   }
+
+  // タクソノミーも実装するなら
+  // if ( is_tax('novel_genre') ) {
+  //   return single_term_title('', false) . ' の小説';
+  // }
 
   return $title;
 });
 
-function exclude_pages_from_search( $query ) {
-
-	if ( is_admin() ) {
-		return;
-	}
-
-	if ( $query->is_main_query() && $query->is_search() ) {
-
-		$post_types = get_post_types(
-			array(
-				'public' => true,
-			),
-			'names'
-		);
-
-		// 固定ページを除外
-		unset( $post_types['page'] );
-
-		$query->set( 'post_type', $post_types );
-	}
-}
-add_action( 'pre_get_posts', 'exclude_pages_from_search' );
-
-//2025/12/22の寝る前に追加したやつ
 add_action( 'pre_get_posts', function ( $query ) {
+  if ( is_admin() || ! $query->is_main_query() ) {
+    return;
+  }
 
-    if ( is_admin() || ! $query->is_main_query() ) {
-        return;
+  // 検索結果ページのみ対象
+  if ( $query->is_search() ) {
+    // URLに post_type が指定されている場合
+    if ( isset( $_GET['post_type'] ) && $_GET['post_type'] !== '' ) {
+      $post_type = sanitize_text_field( $_GET['post_type'] );
+      $query->set( 'post_type', $post_type );
+    } else {
+      // 固定ページを除外したデフォルトリスト
+      $query->set( 'post_type', [
+        'post',
+        'novel',
+        'record',
+        'lyric',
+        'music',
+        'japanese',
+        'making',
+        'illust',
+      ]);
     }
-
-    // 検索結果ページのみ対象
-    if ( $query->is_search() ) {
-
-        // URLに post_type が指定されている場合
-        if ( isset( $_GET['post_type'] ) && $_GET['post_type'] !== '' ) {
-
-            $post_type = sanitize_text_field( $_GET['post_type'] );
-
-            $query->set( 'post_type', $post_type );
-        }
-
-        // 固定ページを除外したい場合（既に要望ありましたね）
-        $query->set( 'post_type', $query->get( 'post_type' ) ?: [
-            'post',
-            'novel',
-            'record',
-            'lyric',
-            'music',
-            'japanese',
-            'making',
-            'illust',
-        ]);
-    }
+  }
 });
 
 //Contact Form 7 のスパム対策

@@ -15,11 +15,33 @@ get_header(); ?>
 			
 				<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'archive' ) ) : ?>
 
-					<header class="page-header">
+					<?php
+						global $wp_query;
+						$post_count = $wp_query->found_posts;
+						$post_type = get_post_type();
+
+						// ポストタイプごとの表示テキストマッピング
+						$count_text_map = [
+							'novel'    => '作品',
+							'music'    => '曲',
+							'lyric'    => '記事',
+							'japanese' => '記事',
+							'making'   => '記事',
+							'illust'   => '記事',
+							'record'   => '記事',
+						];
+						$count_unit = $count_text_map[ $post_type ] ?? '記事';
+					?>
+
+					<header class="page-header archive-header archive-<?php echo esc_attr( $post_type ); ?>-header">
 						<?php
 						    the_archive_title( '<h1 class="page-title">', '</h1>' );
 							the_archive_description( '<div class="taxonomy-description">', '</div>' );
 						?>
+
+						<p class="archive-count">
+							現在、全部で <?php echo esc_html( $post_count ); ?> <?php echo esc_html( $count_unit ); ?>あります。
+						</p>
 					</header><!-- .page-header -->
                     
 					<?php /* Start the Loop */ ?>
