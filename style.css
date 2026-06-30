@@ -1,0 +1,264 @@
+/*
+Theme Name: Blogghiamo-child
+Description: Blogghiamoの子テーマです
+Author: Yamauchi Riri
+Author URI: https://teus0909.shop
+Template: blogghiamo
+Version: 1.0.0
+*/
+
+/* Add your custom styles here */
+
+.sidebar-block {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.sidebar-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-block ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-block li {
+    margin: 0.3em 0;
+}
+
+.sidebar-block p {
+    font-size: 1rem;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-posts li {
+    font-size: 1rem;
+}
+
+.sidebar-posts .post-date {
+    display: block;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+article .entry-taxonomies hr {
+  border: none;
+  border-top: 1px dotted #bbb;
+  margin: 0.6em 0;
+}
+
+.search-label {
+	display: inline-block;
+	font-size: 0.9em;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	line-height: 1.6;
+}
+
+.search-post-type {
+	display: inline-block;
+	font-size: 0.9rem;
+	padding: 2px 6px;
+	margin-right: 0.5em;
+	border-radius: 3px;
+	background: #444;
+	color: #fff;
+}
+
+.search-taxonomies {
+	margin-top: 0.5em;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+}
+
+.search-tag {
+	font-size: 0.9rem;
+	padding: 2px 8px;
+	border: 1px solid #ccc;
+	border-radius: 999px;
+	text-decoration: none;
+	color: #333;
+}
+
+.search-tag:hover {
+	background: #f5f5f5;
+}
+
+/* === blogghiamo: アイキャッチと抜粋を分離 === */
+
+/* アイキャッチを通常のブロック要素に戻す */
+.entry-featuredImg {
+  position: static !important;
+  margin-bottom: 1.5rem;
+}
+
+/* 画像の absolute 指定を解除 */
+.entry-featuredImg img {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.search .entry-featuredImg,
+.archive .entry-featuredImg {
+    margin: 0 !important;
+}
+
+/* 抜粋を重ねレイヤーから外す */
+.entry-summary {
+  position: static !important;
+  margin-top: 0;
+  clear: both;
+  z-index: auto;
+}
+
+.single .entry-featuredImg i.fa {
+  display: none;
+}
+
+/* 投稿を月ごとに並べる時の「何月」の見出し */
+.archive-month-heading {
+	margin: 0.5em 0.5em;
+	font-size: 2em;
+	border-bottom: 1px solid #ddd;
+	padding-bottom: 0.3em;
+}
+
+/* =========================
+   カードUI（検索・アーカイブ）
+========================= */
+
+.archive-card,
+.search .archive-card,
+.archive .archive-card {
+    display: flex;
+    gap: 20px;
+
+    padding: 1.5em;
+    margin-bottom: 1.5em;
+
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.06);
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.archive-card:hover,
+.search .archive-card:hover,
+.archive .archive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+.archive-thumbnail,
+.search .archive-thumbnail,
+.archive .archive-thumbnail {
+    flex: 0 0 180px;
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.archive-thumbnail img,
+.search .archive-thumbnail img,
+.archive .archive-thumbnail img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.archive-content,
+.search .archive-content,
+.archive .archive-content {
+    flex: 1;
+}
+
+@media (max-width: 767px) {
+    .archive-card,
+    .search .archive-card,
+    .archive .archive-card {
+        flex-direction: column;
+    }
+
+    .archive-thumbnail,
+    .search .archive-thumbnail,
+    .archive .archive-thumbnail {
+        flex: none;
+        width: 100%;
+    }
+}
+
+.entry-taxonomy {
+    font-size: 0.8rem;
+    margin-top: 0.8em;
+}
+
+.taxonomy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3em;
+    margin-bottom: 0.3em;
+}
+
+.tax-label {
+    font-size: 0.9rem;
+    color: #666;
+    white-space: nowrap;
+}
+
+.term-link {
+    font-size: 0.9rem;
+    padding: 1px 6px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #444;
+}
+
+/* =========================
+   ２カラム化（検索）
+========================= */
+
+.search-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.search-thumb {
+    flex: 0 0 180px;
+}
+
+.search-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.search-body {
+    flex: 1;
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+    .search-card {
+        flex-direction: column;
+    }
+
+    .entry-featuredImg {
+        width: 100%;
+    }
+}
